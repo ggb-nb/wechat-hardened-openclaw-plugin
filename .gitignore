@@ -1,0 +1,15 @@
+# Runtime data — never commit: session tokens, stickers, reminders,
+// check-ins, digest queues, owner lists. The data/ directory is
+// created empty at runtime.
+data/
+*.enc
+
+# Build output
+dist/
+node_modules/
+
+# Local dev / editor
+.env
+.env.*
+*.log
+.DS_Store

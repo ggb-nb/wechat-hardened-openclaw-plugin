@@ -1,0 +1,58 @@
+{
+  "activation": {
+    "onStartup": true
+  },
+  "categories": [
+    "channels"
+  ],
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "ownerId": {
+        "type": "string",
+        "description": "The one WeChat user id that is the owner. Everyone else is chat-only."
+      },
+      "dataDir": {
+        "type": "string",
+        "description": "Directory for stickers, reminders, check-ins and the digest queue."
+      },
+      "dndStartHour": {
+        "type": "integer",
+        "description": "DND start hour, Asia/Shanghai wall clock. Default 23."
+      },
+      "dndEndHour": {
+        "type": "integer",
+        "description": "DND end hour. Default 7."
+      },
+      "digestHour": {
+        "type": "integer",
+        "description": "Daily digest hour. Default 7."
+      },
+      "digestMinute": {
+        "type": "integer",
+        "description": "Daily digest minute. Default 30."
+      }
+    }
+  },
+  "description": "Role isolation, DND + digest, stickers, memes, reminders and chat games for WeChat (companion layer over the official Tencent channel).",
+  "id": "wechat-hardened",
+  "name": "WeChat Hardened Companion",
+  "skills": [
+    "skills/wechat-hardened"
+  ],
+  "version": "0.1.0",
+  "contracts": {
+    "tools": [
+      "wechat_dice",
+      "wechat_pick",
+      "wechat_eat",
+      "wechat_fortune",
+      "wechat_joke",
+      "wechat_compliment",
+      "wechat_countdown",
+      "wechat_daily",
+      "wechat_game",
+      "wechat_humanize"
+    ]
+  }
+}
