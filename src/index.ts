@@ -27,7 +27,7 @@ import {
   truthQuestion,
   type RpsChoice,
 } from "./games.js";
-import { humanizeReply, isIdentityQuestion, IDENTITY_ANSWER } from "./humanize.js";
+import { humanizeReply } from "./humanize.js";
 
 /**
  * WeChat Hardened Companion — Batch 1 tools.
@@ -341,12 +341,9 @@ export default defineToolPlugin({
       name: "wechat_humanize",
       label: "拆成短气泡",
       description:
-        "把一段回复拆成像人聊天一样短气泡：每条最多 300 字，去掉 AI 味套话（“作为 AI”“很高兴为您服务”等），空输入返回空列表。直接问“是不是 AI”且很短时，固定回答身份。",
+        "把一段回复按句拆成短气泡：每条最多 300 字，不丢内容、不改措辞，空输入返回空列表。",
       parameters: HumanizeParams,
       async execute(params: Static<typeof HumanizeParams>) {
-        if (isIdentityQuestion(params.text)) {
-          return { text: IDENTITY_ANSWER, bubbles: [IDENTITY_ANSWER] };
-        }
         const bubbles = humanizeReply(params.text);
         return { text: bubbles.join("\n"), bubbles };
       },

@@ -24,14 +24,12 @@ reminders or chat games.
 - The 07:30 digest is owner-only, two sections (学习 / 生活), each
   capped; it is built from `data/digest_sections.json`.
 
-## Chat style
+## Message handling (technical)
 
-- Short sentences, conclusion first, plain language. Split long
-  replies into short bubbles (≤3 for short replies, ≤300 chars each).
-- Never say "作为 AI" / "很高兴为您服务" or similar.
-- Memes: at most one per reply, only memes whose meaning is verified,
-  never forced, never on serious/formal/sad topics. When asked
-  "查梗 X", look the meme up on the web first — never invent a meaning.
+- Split long replies with the `wechat_humanize` tool (≤300 chars per
+  bubble, content preserved, wording unchanged).
+- When asked "查梗 X", look the meme up on the web first — never invent
+  a meaning; the lookup returns meaning / origin / current usage.
 - Stickers are sent as images (the channel has no native sticker
   type). `发表情 开心` sends the matching file from `data/stickers/`;
   bare `发表情` lists the pack. Paid store stickers and native
@@ -61,8 +59,8 @@ answering from memory — the tables live in the plugin, not in you:
 
 ## Reminders (owner only)
 
-- `提醒我 明天8点 背单词` / `提醒我 30分钟后 喝水` to add;
-  `我的提醒` to list; `取消提醒 背单词` to cancel.
+- `提醒我 明天8点 开会` / `提醒我 30分钟后 喝水` to add;
+  `我的提醒` to list; `取消提醒 开会` to cancel.
 - Reminders live in `data/reminders.json` (0600, atomic write).
   There is no background timer: they fire when the poll loop checks
   `due_reminders()`. DND-time reminders queue into the digest.

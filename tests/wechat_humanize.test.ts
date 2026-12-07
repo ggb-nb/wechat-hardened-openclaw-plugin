@@ -1,14 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  humanizeReply,
-  isIdentityQuestion,
-  IDENTITY_ANSWER,
-  MAX_BUBBLE_CHARS,
-} from "../dist/humanize.js";
+import { humanizeReply, MAX_BUBBLE_CHARS } from "../dist/humanize.js";
 
-// Batch 1: humanize — bubble cap, banned-phrase stripping, empty
-// input, code fences, identity short-circuit.
+// Batch 1: humanize — bubble cap, empty input, code fences.
+// Splitting only: wording is kept verbatim, no identity answer.
 test("humanize: splits into short bubbles, never drops content", () => {
   const text = "第一句。第二句！第三句？第四句；第五句。";
   const bubbles = humanizeReply(text);
@@ -25,10 +20,9 @@ test("humanize: long text is capped per bubble, not merged into one", () => {
   assert.equal(bubbles.join(""), long);
 });
 
-test("humanize: strips AI-flavoured openers, drops orphan punctuation", () => {
-  const bubbles = humanizeReply("作为AI，我来回答你。希望对你有帮助。");
-  assert.ok(!bubbles.join("").includes("作为AI"));
-  assert.ok(!bubbles.join("").includes("希望对你有帮助"));
+test("humanize: keeps wording verbatim, drops orphan punctuation", () => {
+  const bubbles = humanizeReply("我来回答你。希望对你有帮助。");
+  assert.ok(bubbles.join("").includes("我来回答你"));
   assert.ok(!bubbles.some((b) => b === "。"));
 });
 
@@ -49,10 +43,6 @@ test("humanize: code fences stay valid in every bubble", () => {
   assert.ok(bubbles.join("").includes("const a = 1;"));
 });
 
-test("identity: short identity questions get the fixed answer", () => {
-  assert.equal(isIdentityQuestion("你是AI吗"), true);
-  assert.equal(isIdentityQuestion("你是真人吗"), true);
-  assert.equal(isIdentityQuestion("你是不是AI做的PPT？帮我改改"), false); // long: real request, not swallowed
-  assert.equal(isIdentityQuestion("今天天气怎么样"), false);
-  assert.deepEqual(humanizeReply("你是AI吗"), [IDENTITY_ANSWER]);
+test("humanize: identity questions are split, not replaced", () => {
+  assert.deepEqual(humanizeReply("你是AI吗"), ["你是AI吗"]);
 });

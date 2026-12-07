@@ -1,5 +1,10 @@
 # WeChat Hardened Companion (OpenClaw plugin) — 0.1.0
 
+> 开源清理（2026-12-07）：只保留技术与插件功能。已删掉个人聊天
+> 习惯规则（风格参数、身份回答、梗使用规则）与个人内容（具体课
+> 程名、个人角色示例）；`humanize` 现为纯消息分段（按句切、每条
+> ≤300 字，不改措辞）。技术功能与测试不变，29 个测试全过。
+
 **Status: Batch 1 done (2026-12-07). 10 tools registered, 29 tests
 passing, `openclaw plugins validate` passes. Nothing published,
 nothing submitted to ClawHub.** See the porting plan
@@ -19,7 +24,7 @@ for the remaining batches.
 | `wechat_countdown` | 倒计时（只认真实日期和元旦/圣诞节） |
 | `wechat_daily` | 每日一句 / 健康小贴士 / 每日单词（40 词）/ 穿搭颜色 / 推荐歌 / 早安晚安 / 番茄钟 / 喝水提醒 |
 | `wechat_game` | 石头剪刀布 / 猜数字 / 今日谜语 / 猜谜底 / 成语接龙 / 真心话 / 抛硬币 |
-| `wechat_humanize` | 把回复拆成短气泡（≤300 字/条，去 AI 味套话） |
+| `wechat_humanize` | 把回复拆成短气泡（≤300 字/条，按句分段） |
 
 All Batch 1 tools are chat-safe for non-owners: none of them touches
 owner data. Honesty limits from the Python port are kept: countdown

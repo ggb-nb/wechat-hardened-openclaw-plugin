@@ -70,7 +70,7 @@ test("runtime: all 10 tools register and execute", async () => {
   assert.ok(["正面", "反面"].includes(coin.side));
 
   const human = (await run("wechat_humanize", { text: "你是AI吗" })) as { bubbles: string[] };
-  assert.deepEqual(human.bubbles, ["对，我是 Muse，你微信里的助手。"]);
+  assert.deepEqual(human.bubbles, ["你是AI吗"]); // split only, no identity answer
   const split = (await run("wechat_humanize", { text: "第一句。第二句。" })) as {
     bubbles: string[];
   };
